@@ -1,0 +1,43 @@
+.property-result-card {
+    position: relative;
+    min-width: 0;
+}
+
+.property-result-card .property-card {
+    height: 100%;
+}
+
+.property-result-card__save {
+    position: absolute;
+    top: 52px;
+    right: 16px;
+    z-index: 2;
+}
+
+.catalogue-results--list .property-card {
+    display: grid;
+    grid-template-columns: minmax(200px, 40%) 1fr;
+}
+
+.catalogue-results--list .property-card__image {
+    aspect-ratio: auto;
+    min-height: 250px;
+}
+
+.catalogue-results--list .property-result-card__save {
+    right: calc(60% + 16px);
+}
+
+@media (max-width: 600px) {
+    .catalogue-results--list .property-card {
+        display: block;
+    }
+
+    .catalogue-results--list .property-card__image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .catalogue-results--list .property-result-card__save {
+        right: 16px;
+    }
+}

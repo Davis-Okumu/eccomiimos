@@ -1,0 +1,84 @@
+.admin-route-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+    padding: 35px;
+    border: 1px solid #e1e6df;
+    border-radius: 14px;
+    background: white;
+    text-align: center;
+}
+
+.admin-route-error-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    background: #f5eee0;
+    color: #94764e;
+}
+
+.admin-route-error > span {
+    color: #94764e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.admin-route-error h2 {
+    margin: 16px 0;
+    color: #172c26;
+    font-size: 24px;
+}
+
+.admin-route-error p {
+    max-width: 480px;
+    margin: 0;
+    color: #748178;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.admin-route-error-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.admin-route-error-actions button,
+.admin-route-error-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #172c26;
+    border-radius: 7px;
+    background: #172c26;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-route-error-actions a {
+    border-color: #dfe5de;
+    background: white;
+    color: #45634f;
+}
+
+.admin-route-error small {
+    max-width: 440px;
+    color: #819085;
+    font-size: 11px;
+    line-height: 1.7;
+}

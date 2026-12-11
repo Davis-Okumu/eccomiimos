@@ -1,0 +1,128 @@
+.adm-permission-matrix {
+    margin: 24px 0;
+    padding: 22px;
+    border: 1px solid #dfe5de;
+    border-radius: 12px;
+    background: white;
+}
+
+.adm-permission-matrix > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.adm-permission-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #94764e;
+}
+
+.adm-permission-heading h3 {
+    margin: 0 0 6px;
+    color: #172c26;
+    font-size: 16px;
+}
+
+.adm-permission-heading p {
+    margin: 0;
+    color: #748178;
+    font-size: 12px;
+}
+
+.adm-permission-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.adm-permission-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.adm-permission-groups article {
+    padding: 18px;
+    border: 1px solid #e1e6df;
+    border-radius: 9px;
+    background: #f8f9f6;
+}
+
+.adm-permission-group-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.adm-permission-group-heading strong {
+    color: #26382e;
+    font-size: 13px;
+}
+
+.adm-permission-group-heading button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #94764e;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.adm-permission-group-heading button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.adm-permission-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+}
+
+.adm-permission-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #52675a;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.adm-permission-options input {
+    accent-color: #172c26;
+}
+
+.adm-permission-protected {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f5efe3;
+    color: #94764e;
+    font-size: 12px;
+}
+
+.adm-permission-disclaimer {
+    margin: 20px 0 0;
+    color: #7c897f;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+    .adm-permission-groups {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-permission-matrix {
+        padding: 15px;
+    }
+}

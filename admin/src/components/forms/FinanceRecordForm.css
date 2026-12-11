@@ -1,0 +1,43 @@
+.finance-editor {
+    color: #26332b;
+}
+
+.finance-form-notice {
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    border: 1px solid #e5d8c2;
+    border-radius: 8px;
+    background: #f7f2e9;
+    color: #795e3e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.finance-editor input:disabled,
+.finance-editor select:disabled,
+.finance-editor textarea:disabled {
+    background: #f1f3ef;
+    color: #788179;
+    cursor: not-allowed;
+}
+
+.finance-balance-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 10px;
+    background: #172c26;
+    color: white;
+}
+
+.finance-balance-panel span {
+    color: #d5b98e;
+    font-size: 12px;
+}
+
+.finance-balance-panel strong {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,155 @@
+.foundation {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+    padding: 5rem 1.5rem;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            #355348 0%,
+            transparent 55%
+        ),
+        var(--color-primary-dark);
+}
+
+.foundation__decoration {
+    position: absolute;
+    z-index: -1;
+
+    top: -20%;
+    right: -15%;
+
+    width: min(900px, 100vw);
+    aspect-ratio: 1;
+
+    border: 1px solid rgb(184 155 114 / 15%);
+
+    transform: rotate(30deg);
+
+    box-shadow:
+        0 0 0 80px rgb(184 155 114 / 3%),
+        0 0 0 160px rgb(184 155 114 / 2%),
+        0 0 0 240px rgb(184 155 114 / 1%);
+}
+
+.foundation__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1000px;
+
+    text-align: center;
+}
+
+.foundation__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+
+    color: var(--color-accent);
+}
+
+.foundation__brand > span {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: 0.22em;
+}
+
+.foundation__brand > small {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    color: rgb(255 255 255 / 70%);
+}
+
+.foundation__line {
+    width: 1px;
+    height: 55px;
+
+    margin-block: 2rem;
+
+    background: var(--color-accent);
+}
+
+.foundation__eyebrow {
+    margin-bottom: 1.5rem;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+
+    color: var(--color-accent-light);
+}
+
+.foundation h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1.12;
+}
+
+.foundation h1 em {
+    display: block;
+
+    color: var(--color-accent-light);
+    font-weight: 400;
+}
+
+.foundation p {
+    max-width: 540px;
+
+    margin-block: 1.75rem 2.5rem;
+
+    color: rgb(255 255 255 / 75%);
+}
+
+.foundation__status {
+    margin-top: 1.5rem;
+
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 55%);
+}
+
+.foundation__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-top: 4rem;
+
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+
+    color: rgb(255 255 255 / 55%);
+}
+
+.foundation__footer span {
+    width: 30px;
+    height: 1px;
+
+    background: var(--color-accent);
+}
+
+@media (max-width: 480px) {
+    .foundation {
+        padding: 3rem 1.25rem;
+    }
+
+    .foundation__brand > span {
+        letter-spacing: 0.12em;
+    }
+}

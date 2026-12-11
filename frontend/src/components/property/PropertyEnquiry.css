@@ -1,0 +1,120 @@
+.property-enquiry {
+    position: sticky;
+    top: calc(var(--header-height, 85px) + 24px);
+    padding: 30px;
+    border: 1px solid #e4e0d8;
+    border-top: 3px solid #b89b72;
+    background: white;
+    box-shadow: 0 12px 35px rgb(23 44 38 / 6%);
+}
+
+.property-enquiry h2 {
+    margin-block: 15px;
+    font-size: 1.9rem;
+    color: #172c26;
+}
+
+.property-enquiry > p {
+    font-size: 0.85rem;
+    color: #68736d;
+    line-height: 1.7;
+}
+
+.property-enquiry__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-block: 24px;
+    padding: 5px;
+    background: #f5f2ec;
+}
+
+.property-enquiry__tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border: 0;
+    background: transparent;
+    color: #172c26;
+    font-size: 0.75rem;
+}
+
+.property-enquiry__tabs button[aria-pressed="true"] {
+    background: #172c26;
+    color: white;
+}
+
+.property-enquiry__preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #f5f2ec;
+    color: #66583f;
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
+.property-enquiry__preview svg {
+    flex-shrink: 0;
+}
+
+.property-enquiry form {
+    display: grid;
+    gap: 18px;
+}
+
+.property-enquiry label {
+    display: grid;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #172c26;
+}
+
+.property-enquiry input,
+.property-enquiry textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    min-height: 46px;
+    border: 1px solid #ddd9d0;
+    background: white;
+    color: #172c26;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.property-enquiry textarea {
+    resize: vertical;
+}
+
+.property-enquiry__submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px;
+    border: 0;
+    background: #172c26;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.property-enquiry__notice {
+    padding: 12px;
+    background: #f5f2ec;
+    color: #172c26;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+    .property-enquiry {
+        position: static;
+    }
+}

@@ -1,0 +1,103 @@
+CREATE TABLE `enquiries` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    client_id BIGINT UNSIGNED NULL,
+    lead_id BIGINT UNSIGNED NULL,
+    property_id BIGINT UNSIGNED NULL,
+    service_id BIGINT UNSIGNED NULL,
+    project_id BIGINT UNSIGNED NULL,
+    assigned_admin_id BIGINT UNSIGNED NULL,
+    reference VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    contact_name VARCHAR(200) NOT NULL,
+    contact_email VARCHAR(254) NULL,
+    contact_phone VARCHAR(32) NULL,
+    enquiry_type VARCHAR(50) NOT NULL,
+    subject VARCHAR(255) NOT NULL,
+    message LONGTEXT NOT NULL,
+    priority VARCHAR(30) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    first_response_at DATETIME(6) NULL,
+    resolved_at DATETIME(6) NULL,
+    closed_at DATETIME(6) NULL,
+    row_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`lead_id`) REFERENCES `leads` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`property_id`) REFERENCES `properties` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`assigned_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    UNIQUE KEY (`reference`),
+    KEY (`client_id`, `status`),
+    KEY (`assigned_admin_id`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `enquiry_messages` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    enquiry_id BIGINT UNSIGNED NOT NULL,
+    sender_admin_id BIGINT UNSIGNED NULL,
+    sender_client_id BIGINT UNSIGNED NULL,
+    sender_type VARCHAR(30) NOT NULL,
+    body LONGTEXT NOT NULL,
+    is_internal TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    read_at DATETIME(6) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`sender_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`sender_client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    KEY (`enquiry_id`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `enquiry_attachments` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    enquiry_id BIGINT UNSIGNED NOT NULL,
+    message_id BIGINT UNSIGNED NULL,
+    media_id BIGINT UNSIGNED NOT NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`message_id`) REFERENCES `enquiry_messages` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`media_id`) REFERENCES `media` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `enquiry_status_history` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    enquiry_id BIGINT UNSIGNED NOT NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    previous_status VARCHAR(50) NULL,
+    new_status VARCHAR(50) NOT NULL,
+    reason TEXT NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `enquiry_feedback` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    enquiry_id BIGINT UNSIGNED NOT NULL,
+    client_id BIGINT UNSIGNED NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL,
+    comments TEXT NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`enquiry_id`, `client_id`),
+    CHECK (rating BETWEEN 1 AND 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

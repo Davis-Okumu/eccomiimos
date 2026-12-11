@@ -1,0 +1,86 @@
+.adm-security-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #e5d7bc;
+    border-radius: 11px;
+    background: #faf5ea;
+    color: #94764e;
+}
+
+.adm-security-warning svg {
+    flex-shrink: 0;
+}
+
+.adm-security-warning strong {
+    font-size: 14px;
+}
+
+.adm-security-warning p {
+    margin: 8px 0 0;
+    color: #806d50;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.adm-security-toggles {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.adm-session-list {
+    padding: 0 24px;
+}
+
+.adm-session-list article {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.adm-session-list article:last-child {
+    border-bottom: 0;
+}
+
+.adm-session-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #edf2e9;
+    color: #45634f;
+}
+
+.adm-session-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.adm-session-info strong {
+    color: #26382e;
+    font-size: 13px;
+}
+
+.adm-session-info span {
+    color: #819085;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .adm-session-list article {
+        flex-wrap: wrap;
+    }
+
+    .adm-session-info {
+        min-width: 150px;
+    }
+}

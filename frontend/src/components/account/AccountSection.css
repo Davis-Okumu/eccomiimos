@@ -1,0 +1,36 @@
+.account-section {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: 6px;
+}
+
+.account-section + .account-section {
+    margin-top: 1.5rem;
+}
+
+.account-section__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.account-section__heading h2 {
+    margin: 0 0 .5rem;
+    color: var(--color-primary);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.account-section__heading p {
+    color: var(--color-text-secondary);
+    font-size: .85rem;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .account-section__heading {
+        flex-direction: column;
+    }
+}

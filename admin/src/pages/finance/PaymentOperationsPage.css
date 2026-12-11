@@ -1,0 +1,710 @@
+.epo-workspace {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+    color: #172c26;
+}
+
+.epo-workspace * {
+    box-sizing: border-box;
+}
+
+.epo-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    padding: 34px;
+    border-radius: 18px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 90% 0%, #527363 0%, transparent 45%),
+        linear-gradient(120deg, #172c26, #29463a);
+}
+
+.epo-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.epo-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ddc7a7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.epo-hero h1 {
+    margin: 13px 0 10px;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.2;
+    font-weight: 650;
+}
+
+.epo-hero p {
+    max-width: 570px;
+    margin: 0 0 20px;
+    color: #d3dfd8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.epo-preview-label {
+    display: inline-flex;
+    padding: 6px 11px;
+    border: 1px solid #b89b7270;
+    border-radius: 20px;
+    color: #f1dabb;
+    font-size: 11px;
+}
+
+.epo-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.epo-hero-actions a,
+.epo-hero-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 10px 15px;
+    border: 1px solid #ffffff30;
+    border-radius: 9px;
+    background: #ffffff10;
+    color: #fff;
+    text-decoration: none;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.epo-hero-actions button {
+    border-color: #b89b72;
+    background: #b89b72;
+    color: #172c26;
+    font-weight: 700;
+}
+
+.epo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+    border: 1px solid #e3d8c5;
+    border-radius: 10px;
+    background: #faf6ee;
+    color: #79623e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.epo-notice svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.epo-tabs {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 5px;
+    border: 1px solid #e3e8e3;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.epo-tabs button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 1 0 auto;
+    min-height: 43px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #68756d;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.epo-tabs button.is-active {
+    background: #172c26;
+    color: #fff;
+}
+
+.epo-tabs button span {
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: #b89b7240;
+    font-size: 10px;
+}
+
+.epo-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.epo-metric,
+.epo-panel,
+.epo-provider,
+.epo-details {
+    min-width: 0;
+    border: 1px solid #e1e6e1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px #172c2605;
+}
+
+.epo-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 22px;
+}
+
+.epo-metric-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.epo-tone-green {
+    color: #347456;
+    background: #e7f1e9;
+}
+
+.epo-tone-gold {
+    color: #987344;
+    background: #f6eee0;
+}
+
+.epo-tone-red {
+    color: #a65043;
+    background: #faeae6;
+}
+
+.epo-metric > span {
+    color: #69766e;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.epo-metric > strong {
+    color: #172c26;
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.epo-metric > small {
+    color: #78847b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.epo-overview-grid,
+.epo-provider-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.epo-panel {
+    padding: 23px;
+}
+
+.epo-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.epo-panel-heading h3 {
+    margin: 0 0 6px;
+    color: #172c26;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.epo-panel-heading p {
+    margin: 0;
+    color: #7a867e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.epo-panel-heading > svg {
+    color: #a48a64;
+    flex-shrink: 0;
+}
+
+.epo-distribution {
+    margin: 20px 0;
+}
+
+.epo-distribution > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #526259;
+    font-size: 12px;
+}
+
+.epo-progress {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #edf0ed;
+}
+
+.epo-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.epo-bar-green { background: #56866a; }
+.epo-bar-gold { background: #b89b72; }
+.epo-bar-orange { background: #d69b57; }
+.epo-bar-red { background: #b9685c; }
+
+.epo-action-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 17px 0;
+    border: 0;
+    border-bottom: 1px solid #edf0ed;
+    background: transparent;
+    color: #53715f;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.epo-action-row:last-child {
+    border-bottom: 0;
+}
+
+.epo-action-row > span {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+}
+
+.epo-action-row strong {
+    color: #263c30;
+    font-size: 13px;
+}
+
+.epo-action-row small {
+    color: #7b867e;
+    font-size: 11px;
+}
+
+.epo-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 9px 13px;
+    border: 1px solid #dce4dc;
+    border-radius: 8px;
+    background: #fff;
+    color: #345444;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.epo-secondary:hover,
+.epo-icon-button:hover {
+    background: #edf3ed;
+}
+
+.epo-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.epo-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 260px;
+    min-height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dfe5df;
+    border-radius: 8px;
+    color: #78847b;
+}
+
+.epo-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #172c26;
+    font: inherit;
+    font-size: 12px;
+}
+
+.epo-search:focus-within {
+    outline: 2px solid #b89b72;
+    outline-offset: 2px;
+}
+
+.epo-filters select {
+    min-height: 43px;
+    padding: 8px 12px;
+    border: 1px solid #dfe5df;
+    border-radius: 8px;
+    background: #fff;
+    color: #34483b;
+    font: inherit;
+    font-size: 12px;
+}
+
+.epo-table-scroll {
+    overflow-x: auto;
+}
+
+.epo-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.epo-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e3e9e3;
+    background: #f6f8f5;
+    color: #647268;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.epo-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #edf0ed;
+    color: #435449;
+    vertical-align: middle;
+}
+
+.epo-table tbody tr:hover {
+    background: #fafbf9;
+}
+
+.epo-table td strong {
+    color: #172c26;
+    font-size: 12px;
+}
+
+.epo-table td small {
+    display: block;
+    margin-top: 6px;
+    color: #879087;
+    font-size: 10px;
+}
+
+.epo-amount {
+    font-weight: 650;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.epo-method {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.epo-method svg {
+    color: #6b8774;
+}
+
+.epo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #eef1ee;
+    color: #65736a;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.epo-status > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.epo-status--verified {
+    background: #e4f2e8;
+    color: #397451;
+}
+
+.epo-status--pending,
+.epo-status--initiating,
+.epo-status--created {
+    background: #f8efdf;
+    color: #99733b;
+}
+
+.epo-status--uncertain,
+.epo-status--review_required {
+    background: #fff0dd;
+    color: #a76b30;
+}
+
+.epo-status--failed {
+    background: #fae9e6;
+    color: #a54f43;
+}
+
+.epo-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #dfe6df;
+    border-radius: 8px;
+    background: #fff;
+    color: #456450;
+    cursor: pointer;
+}
+
+.epo-table-footer {
+    padding-top: 17px;
+    color: #78847b;
+    font-size: 11px;
+}
+
+.epo-provider {
+    padding: 25px;
+}
+
+.epo-provider-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.epo-provider-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #eaf1e9;
+    color: #41664f;
+}
+
+.epo-provider h3 {
+    margin: 20px 0 6px;
+    font-size: 20px;
+}
+
+.epo-provider > p {
+    margin: 0 0 23px;
+    color: #78847b;
+    font-size: 12px;
+}
+
+.epo-provider dl,
+.epo-details dl {
+    margin: 0;
+}
+
+.epo-provider dl > div,
+.epo-details dl > div,
+.epo-health-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 12px;
+}
+
+.epo-provider dt,
+.epo-details dt {
+    color: #78847b;
+}
+
+.epo-provider dd,
+.epo-details dd {
+    margin: 0;
+    color: #172c26;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.epo-provider-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #6a806e;
+    font-size: 11px;
+}
+
+.epo-health-status {
+    color: #8d7755;
+    font-size: 11px;
+}
+
+.epo-details {
+    padding: 26px;
+    border-top: 3px solid #b89b72;
+}
+
+.epo-details > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.epo-details > header span {
+    color: #78847b;
+    font-size: 11px;
+}
+
+.epo-details h3 {
+    margin: 7px 0 0;
+    font-size: 20px;
+}
+
+.epo-detail-amount {
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 12px;
+    background: #f5f2ec;
+}
+
+.epo-detail-amount > span:first-child {
+    color: #78847b;
+    font-size: 12px;
+}
+
+.epo-detail-amount strong {
+    font-size: 28px;
+}
+
+.epo-details .epo-notice {
+    margin-top: 22px;
+}
+
+.epo-empty {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 50px 20px;
+    color: #748279;
+    text-align: center;
+}
+
+.epo-empty h3 {
+    margin: 0;
+    color: #344b3e;
+    font-size: 16px;
+}
+
+.epo-empty p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.epo-workspace button:focus-visible,
+.epo-workspace a:focus-visible,
+.epo-workspace select:focus-visible {
+    outline: 2px solid #b89b72;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+    .epo-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .epo-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .epo-overview-grid,
+    .epo-provider-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .epo-panel {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .epo-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .epo-panel-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .epo-filters select {
+        flex: 1 1 100%;
+    }
+
+    .epo-details {
+        padding: 18px;
+    }
+}

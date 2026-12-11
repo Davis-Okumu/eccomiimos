@@ -1,0 +1,70 @@
+.adm-account-name {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.adm-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #e8eee5;
+    color: #45634f;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.adm-account-name strong {
+    display: block;
+    color: #26382e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.adm-account-name small {
+    display: block;
+    max-width: 280px;
+    margin-top: 6px;
+    color: #819085;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.adm-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.adm-protected-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #94764e;
+    font-size: 11px;
+}
+
+.adm-role-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: 380px;
+    color: #52675a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.adm-role-selector select {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dce3dc;
+    border-radius: 7px;
+    background: white;
+    color: #26382e;
+    font: inherit;
+}

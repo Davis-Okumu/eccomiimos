@@ -1,0 +1,121 @@
+.auth-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--color-background);
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-primary);
+    font-size: .83rem;
+}
+
+.auth-form-notice svg {
+    flex-shrink: 0;
+}
+
+.auth-form-notice p {
+    margin: .3rem 0 0;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.auth-form fieldset {
+    display: grid;
+    gap: 1.15rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.auth-field {
+    display: grid;
+    gap: .45rem;
+}
+
+.auth-field label {
+    font-size: .83rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.auth-field__input {
+    position: relative;
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 52px;
+    padding: .85rem 2.8rem .85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-surface);
+}
+
+.auth-field input:disabled {
+    background: #f8f7f4;
+    cursor: not-allowed;
+}
+
+.auth-field__input button {
+    position: absolute;
+    top: 50%;
+    right: .85rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: var(--color-text-secondary);
+}
+
+.auth-form__submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 600;
+}
+
+.auth-form__submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.auth-form__forgot {
+    display: block;
+    margin-top: 1rem;
+    text-align: right;
+    font-size: .85rem;
+    color: var(--color-primary);
+}
+
+.auth-form__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-size: .8rem;
+}
+
+.auth-preview-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background var(--transition-base);
+}
+
+.auth-preview-link:hover {
+    background: var(--color-background);
+}

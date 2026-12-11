@@ -1,0 +1,30 @@
+.save-property-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #ddd9d0;
+    background: white;
+    color: #172c26;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-property-button--compact {
+    width: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 3px 16px rgb(0 0 0 / 10%);
+}
+
+.save-property-button.is-saved {
+    color: #a13c49;
+}
+
+.save-property-button:hover {
+    background: #f5f2ec;
+}

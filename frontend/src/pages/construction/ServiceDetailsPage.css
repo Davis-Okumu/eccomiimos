@@ -1,0 +1,129 @@
+.service-details-section {
+    background: #f5f2ec;
+}
+
+.service-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    align-items: start;
+    gap: 35px;
+}
+
+.service-details-main {
+    display: grid;
+    gap: 25px;
+    min-width: 0;
+}
+
+.service-details-main .construction-demo-note {
+    margin: 0;
+}
+
+.service-details-panel {
+    padding: clamp(25px, 4vw, 40px);
+    border: 1px solid #e3dfd6;
+    background: white;
+}
+
+.service-details-panel h2 {
+    margin-block: 15px 22px;
+    color: #172c26;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.service-details-panel p {
+    color: #65716a;
+    line-height: 1.9;
+}
+
+.service-details-panel img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 25px;
+    object-fit: cover;
+}
+
+.service-details-scope {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.service-details-scope > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e3dfd6;
+    color: #172c26;
+    font-size: .88rem;
+}
+
+.service-details-scope svg {
+    color: #92754d;
+    flex-shrink: 0;
+}
+
+.service-details-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.service-details-values article {
+    padding: 25px;
+    background: #172c26;
+    color: white;
+}
+
+.service-details-values svg {
+    color: #d6bd9b;
+}
+
+.service-details-values h3 {
+    margin-block: 20px 14px;
+    color: white;
+    font-size: 1.4rem;
+}
+
+.service-details-values p {
+    color: #d0d8d2;
+    font-size: .8rem;
+    line-height: 1.8;
+}
+
+.service-details-project-link,
+.service-unavailable a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    border: 1px solid #172c26;
+    color: #172c26;
+    font-size: .8rem;
+}
+
+.service-unavailable {
+    min-height: 55vh;
+}
+
+.service-unavailable h1 {
+    margin-block: 20px;
+}
+
+.service-unavailable a {
+    margin-top: 25px;
+}
+
+@media (max-width: 1000px) {
+    .service-details-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .service-details-values {
+        grid-template-columns: 1fr;
+    }
+}

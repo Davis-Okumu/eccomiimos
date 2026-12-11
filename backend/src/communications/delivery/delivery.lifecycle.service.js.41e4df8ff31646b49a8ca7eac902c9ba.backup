@@ -1,0 +1,125 @@
+import {
+    withTransaction,
+    TRANSACTION_ISOLATION_LEVELS,
+} from '../../database/transaction.js';
+
+import {
+    assertDeliveryActivationAllowed,
+    normalizeDeliveryLeaseIdentity,
+} from './delivery.policy.js';
+
+import {
+    assertDeliveryPublicId,
+} from './delivery.repository.js';
+
+import {
+    markDispatchStarted,
+    persistDispatchUncertainty,
+} from './delivery.lifecycle.repository.js';
+
+const transactionOptions = Object.freeze({
+    isolationLevel:
+        TRANSACTION_ISOLATION_LEVELS.READ_COMMITTED,
+});
+
+/**
+ * Normalize dispatch identity without retaining
+ * arbitrary caller-supplied properties.
+ */
+function normalizeDispatchIdentity(input) {
+    if (
+        !input ||
+        typeof input !== 'object' ||
+        Array.isArray(input)
+    ) {
+        throw new TypeError(
+            'Dispatch identity is required.',
+        );
+    }
+
+    return Object.freeze({
+        lease: normalizeDeliveryLeaseIdentity(
+            input.lease,
+        ),
+
+        dispatchPublicId: assertDeliveryPublicId(
+            input.dispatchPublicId,
+        ),
+    });
+}
+
+/**
+ * Persist dispatch commencement before any external
+ * provider operation is permitted.
+ *
+ * This service does not perform provider requests.
+ */
+export async function beginDeliveryDispatch(input) {
+    assertDeliveryActivationAllowed();
+
+    const identity = normalizeDispatchIdentity(input);
+
+    const result = await withTransaction(
+        async (connection) => {
+            const started = await markDispatchStarted(
+                identity,
+                connection,
+            );
+
+            if (
+                !started ||
+                started.status !== 'dispatching' ||
+                started.dispatchPublicId !==
+                    identity.dispatchPublicId
+            ) {
+                throw new Error(
+                    'Dispatch commencement was not persisted.',
+                );
+            }
+
+            return started;
+        },
+        transactionOptions,
+    );
+
+    return Object.freeze({
+        dispatchPublicId: result.dispatchPublicId,
+        status: 'dispatching',
+        commencementPersisted: true,
+        providerRequests: 0,
+        providerExecutionAuthorized: false,
+    });
+}
+
+/**
+ * Persist uncertainty after an interrupted or ambiguous
+ * provider operation.
+ *
+ * Uncertainty must never authorize automatic retry.
+ */
+export async function recordDeliveryDispatchUncertainty(
+    input,
+) {
+    assertDeliveryActivationAllowed();
+
+    const identity = normalizeDispatchIdentity(input);
+
+    await withTransaction(
+        async (connection) => {
+            await persistDispatchUncertainty(
+                identity,
+                connection,
+            );
+        },
+        transactionOptions,
+    );
+
+    return Object.freeze({
+        dispatchPublicId: identity.dispatchPublicId,
+        status: 'uncertain',
+        uncertaintyPersisted: true,
+        automaticRetryAllowed: false,
+        reconciliationRequired: true,
+        providerRequests: 0,
+    });
+}

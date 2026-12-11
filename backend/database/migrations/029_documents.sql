@@ -1,0 +1,122 @@
+CREATE TABLE `document_categories` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    parent_id BIGINT UNSIGNED NULL,
+    name VARCHAR(150) NOT NULL,
+    slug VARCHAR(180) NOT NULL,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`parent_id`) REFERENCES `document_categories` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `documents` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    category_id BIGINT UNSIGNED NULL,
+    client_id BIGINT UNSIGNED NULL,
+    project_id BIGINT UNSIGNED NULL,
+    property_id BIGINT UNSIGNED NULL,
+    contract_id BIGINT UNSIGNED NULL,
+    uploaded_by_admin_id BIGINT UNSIGNED NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NULL,
+    document_type VARCHAR(100) NOT NULL,
+    visibility VARCHAR(30) NOT NULL DEFAULT 'private',
+    status VARCHAR(50) NOT NULL DEFAULT 'draft',
+    current_version_number INT UNSIGNED NOT NULL DEFAULT 1,
+    expiry_date DATE NULL,
+    archived_at DATETIME(6) NULL,
+    row_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`category_id`) REFERENCES `document_categories` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`property_id`) REFERENCES `properties` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`contract_id`) REFERENCES `contracts` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`uploaded_by_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    KEY (`client_id`, `visibility`, `status`),
+    KEY (`project_id`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `document_versions` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    document_id BIGINT UNSIGNED NOT NULL,
+    media_id BIGINT UNSIGNED NOT NULL,
+    version_number INT UNSIGNED NOT NULL,
+    uploaded_by_admin_id BIGINT UNSIGNED NULL,
+    uploaded_by_client_id BIGINT UNSIGNED NULL,
+    change_notes TEXT NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`document_id`) REFERENCES `documents` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`media_id`) REFERENCES `media` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`uploaded_by_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`uploaded_by_client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    UNIQUE KEY (`document_id`, `version_number`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `document_access_grants` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    document_id BIGINT UNSIGNED NOT NULL,
+    client_id BIGINT UNSIGNED NOT NULL,
+    granted_by_admin_id BIGINT UNSIGNED NULL,
+    can_download TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    expires_at DATETIME(6) NULL,
+    revoked_at DATETIME(6) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`document_id`) REFERENCES `documents` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`granted_by_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    UNIQUE KEY (`document_id`, `client_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `document_share_links` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    document_id BIGINT UNSIGNED NOT NULL,
+    created_by_admin_id BIGINT UNSIGNED NULL,
+    token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expires_at DATETIME(6) NOT NULL,
+    maximum_uses INT UNSIGNED NULL,
+    use_count INT UNSIGNED NOT NULL DEFAULT 0,
+    revoked_at DATETIME(6) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`document_id`) REFERENCES `documents` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`created_by_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    UNIQUE KEY (`token_hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `document_access_logs` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    document_id BIGINT UNSIGNED NOT NULL,
+    document_version_id BIGINT UNSIGNED NULL,
+    client_id BIGINT UNSIGNED NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    access_type VARCHAR(30) NOT NULL,
+    ip_address VARBINARY(16) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`document_id`) REFERENCES `documents` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`document_version_id`) REFERENCES `document_versions` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    KEY (`document_id`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

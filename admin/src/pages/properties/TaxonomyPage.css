@@ -1,0 +1,23 @@
+.taxonomy-management {
+    min-width: 0;
+}
+
+.taxonomy-management .management-table {
+    min-width: 560px;
+}
+
+.taxonomy-management__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    color: var(--admin-accent-dark);
+    background: var(--admin-background);
+}
+
+.taxonomy-management .management-record small {
+    max-width: 280px;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,155 @@
+.portfolio-section {
+    background: #f5f2ec;
+}
+
+.portfolio-heading {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 400px);
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.portfolio-heading h2 {
+    margin-top: 16px;
+    color: #172c26;
+}
+
+.portfolio-heading p {
+    color: #65716a;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.portfolio-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-block: 20px;
+    border-block: 1px solid #dcd6cb;
+}
+
+.portfolio-status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portfolio-status-tabs button {
+    min-height: 43px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #536159;
+    font-size: .78rem;
+}
+
+.portfolio-status-tabs button[aria-pressed="true"] {
+    background: #172c26;
+    color: white;
+}
+
+.portfolio-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.portfolio-search {
+    position: relative;
+}
+
+.portfolio-search svg {
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    color: #92754d;
+}
+
+.portfolio-search input,
+.portfolio-filter-controls select {
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #dcd6cb;
+    background: white;
+    color: #172c26;
+    font-size: .8rem;
+}
+
+.portfolio-search input {
+    width: 210px;
+    padding-left: 40px;
+}
+
+.portfolio-result-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-block: 22px;
+    color: #65716a;
+    font-size: .8rem;
+}
+
+.portfolio-result-count button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: #78603f;
+    font-size: .75rem;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.portfolio-empty {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 70px 25px;
+    border: 1px solid #e3dfd6;
+    background: white;
+    color: #172c26;
+    text-align: center;
+}
+
+.portfolio-empty svg {
+    color: #92754d;
+}
+
+.portfolio-empty p {
+    color: #65716a;
+}
+
+.portfolio-empty button {
+    padding: 12px 20px;
+    border: 1px solid #172c26;
+    background: transparent;
+    color: #172c26;
+}
+
+@media (max-width: 800px) {
+    .portfolio-heading {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-filter-controls,
+    .portfolio-search,
+    .portfolio-search input,
+    .portfolio-filter-controls select {
+        width: 100%;
+    }
+}

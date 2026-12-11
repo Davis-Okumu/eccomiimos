@@ -1,0 +1,43 @@
+.application-error {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 2rem;
+    background: var(--color-background);
+    text-align: center;
+}
+
+.application-error__content {
+    max-width: 650px;
+    color: var(--color-primary);
+}
+
+.application-error__content > svg {
+    margin-bottom: 1.5rem;
+    color: var(--color-accent-dark);
+}
+
+.application-error__content > span {
+    display: block;
+    font-size: .75rem;
+    letter-spacing: .2em;
+    font-weight: 600;
+}
+
+.application-error h1 {
+    margin: 1.5rem 0;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.application-error p {
+    color: var(--color-text-secondary);
+}
+
+.application-error__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}

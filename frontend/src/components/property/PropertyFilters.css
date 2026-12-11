@@ -1,0 +1,119 @@
+.catalogue-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 26px;
+    border: 1px solid #e4e0d8;
+    background: white;
+}
+
+.catalogue-filters__heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172c26;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e4e0d8;
+}
+
+.catalogue-filters__heading h2 {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.catalogue-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #172c26;
+}
+
+.catalogue-filters input:not([type="checkbox"]),
+.catalogue-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #ddd9d0;
+    border-radius: 0;
+    background: white;
+    color: #172c26;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.catalogue-filters__search {
+    position: relative;
+}
+
+.catalogue-filters__search svg {
+    position: absolute;
+    left: 12px;
+    top: 15px;
+    color: #8d704a;
+}
+
+.catalogue-filters__search input {
+    padding-left: 36px !important;
+}
+
+.catalogue-filters fieldset {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+}
+
+.catalogue-filters legend {
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.catalogue-filters .catalogue-filters__checkbox {
+    flex-direction: row;
+    align-items: center;
+    font-weight: 400;
+}
+
+.catalogue-filters__checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #172c26;
+}
+
+.catalogue-filters__apply {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    border: 0;
+    background: #172c26;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.catalogue-filters__reset {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #78603f;
+    font-size: 0.75rem;
+    text-decoration: underline;
+}
+
+.catalogue-filters__close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #172c26;
+}

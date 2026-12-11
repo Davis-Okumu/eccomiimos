@@ -1,0 +1,20 @@
+.public-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.public-layout__main {
+    flex: 1;
+    padding-top: var(--header-height);
+}
+
+.public-layout--home .public-layout__main {
+    padding-top: 0;
+}
+
+@media (max-width: 600px) {
+    .public-layout {
+        --header-height: 74px;
+    }
+}

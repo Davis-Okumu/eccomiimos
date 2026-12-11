@@ -1,0 +1,103 @@
+CREATE TABLE `background_jobs` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    job_key VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    job_type VARCHAR(100) NOT NULL,
+    payload_json JSON NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    priority SMALLINT UNSIGNED NOT NULL DEFAULT 100,
+    attempt_count INT UNSIGNED NOT NULL DEFAULT 0,
+    max_attempts INT UNSIGNED NOT NULL DEFAULT 5,
+    available_at DATETIME(6) NOT NULL,
+    claimed_at DATETIME(6) NULL,
+    lease_expires_at DATETIME(6) NULL,
+    worker_id VARCHAR(150) NULL,
+    lease_token CHAR(36) NULL,
+    completed_at DATETIME(6) NULL,
+    failure_code VARCHAR(100) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    UNIQUE KEY (`job_key`),
+    KEY (`status`, `available_at`, `priority`),
+    KEY (`status`, `lease_expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `background_job_attempts` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    job_id BIGINT UNSIGNED NOT NULL,
+    attempt_number INT UNSIGNED NOT NULL,
+    worker_id VARCHAR(150) NOT NULL,
+    started_at DATETIME(6) NOT NULL,
+    completed_at DATETIME(6) NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    failure_code VARCHAR(100) NULL,
+    duration_ms BIGINT UNSIGNED NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`job_id`) REFERENCES `background_jobs` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`job_id`, `attempt_number`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `job_schedules` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    schedule_key VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    job_type VARCHAR(100) NOT NULL,
+    schedule_expression VARCHAR(100) NOT NULL,
+    timezone VARCHAR(64) NOT NULL,
+    payload_json JSON NULL,
+    next_run_at DATETIME(6) NULL,
+    last_run_at DATETIME(6) NULL,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    UNIQUE KEY (`schedule_key`),
+    KEY (`is_active`, `next_run_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `outbox_events` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    event_type VARCHAR(100) NOT NULL,
+    aggregate_type VARCHAR(100) NOT NULL,
+    aggregate_id VARCHAR(100) NOT NULL,
+    payload_json JSON NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    attempt_count INT UNSIGNED NOT NULL DEFAULT 0,
+    available_at DATETIME(6) NOT NULL,
+    lease_expires_at DATETIME(6) NULL,
+    lease_token CHAR(36) NULL,
+    processed_at DATETIME(6) NULL,
+    failure_code VARCHAR(100) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    KEY (`status`, `available_at`),
+    KEY (`aggregate_type`, `aggregate_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `dead_letter_jobs` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    job_id BIGINT UNSIGNED NULL,
+    job_type VARCHAR(100) NOT NULL,
+    payload_json JSON NULL,
+    failure_code VARCHAR(100) NOT NULL,
+    attempt_count INT UNSIGNED NOT NULL,
+    resolved_at DATETIME(6) NULL,
+    resolved_by_admin_id BIGINT UNSIGNED NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`job_id`) REFERENCES `background_jobs` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`resolved_by_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

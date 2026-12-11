@@ -1,0 +1,222 @@
+.catalogue-section {
+    background: #f5f2ec;
+}
+
+.catalogue-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.catalogue-intro h2 {
+    margin-top: 14px;
+    color: #172c26;
+}
+
+.catalogue-saved {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 18px;
+    border: 1px solid #d7d1c5;
+    background: transparent;
+    color: #172c26;
+    font-size: 0.8rem;
+}
+
+.catalogue-saved[aria-pressed="true"] {
+    background: #172c26;
+    color: white;
+}
+
+.catalogue-layout {
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.catalogue-sidebar {
+    position: sticky;
+    top: calc(var(--header-height, 85px) + 24px);
+}
+
+.catalogue-main {
+    min-width: 0;
+}
+
+.catalogue-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.catalogue-toolbar > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.catalogue-toolbar strong {
+    font-size: 0.9rem;
+    color: #172c26;
+}
+
+.catalogue-toolbar small {
+    font-size: 0.72rem;
+    color: #68736d;
+}
+
+.catalogue-toolbar__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.catalogue-toolbar select {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #ddd9d0;
+    background: white;
+    color: #172c26;
+    font-size: 0.78rem;
+}
+
+.catalogue-view {
+    display: flex;
+    border: 1px solid #ddd9d0;
+}
+
+.catalogue-view button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: white;
+    color: #172c26;
+}
+
+.catalogue-view button[aria-pressed="true"] {
+    background: #172c26;
+    color: white;
+}
+
+.catalogue-results {
+    display: grid;
+    gap: 24px;
+}
+
+.catalogue-results--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.catalogue-results--list {
+    grid-template-columns: 1fr;
+}
+
+.catalogue-mobile-filter,
+.catalogue-mobile-panel {
+    display: none;
+}
+
+.catalogue-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 70px 25px;
+    background: white;
+    border: 1px solid #e4e0d8;
+    text-align: center;
+    color: #172c26;
+}
+
+.catalogue-empty > svg {
+    color: #9b805b;
+}
+
+.catalogue-empty p {
+    color: #68736d;
+}
+
+.catalogue-empty a,
+.catalogue-empty button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 1px solid #172c26;
+    background: transparent;
+    color: #172c26;
+    font-size: 0.8rem;
+}
+
+.catalogue-warning {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-left: 3px solid #b36b36;
+    background: #fff5e7;
+    font-size: 0.8rem;
+}
+
+@media (min-width: 1500px) {
+    .catalogue-results--grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .catalogue-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogue-sidebar {
+        display: none;
+    }
+
+    .catalogue-mobile-filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 8px 14px;
+        border: 1px solid #ddd9d0;
+        background: white;
+        color: #172c26;
+        font-size: 0.8rem;
+    }
+
+    .catalogue-mobile-panel {
+        display: block;
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .catalogue-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .catalogue-results--grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogue-toolbar__actions {
+        width: 100%;
+    }
+
+    .catalogue-toolbar select {
+        flex: 1;
+        min-width: 0;
+    }
+}

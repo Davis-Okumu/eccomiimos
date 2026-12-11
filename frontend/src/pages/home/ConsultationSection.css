@@ -1,0 +1,62 @@
+.consultation-home {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(80px, 10vw, 150px);
+    background: var(--color-primary);
+    color: white;
+}
+
+.consultation-home::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 650px;
+    height: 650px;
+    top: -250px;
+    right: -250px;
+    border: 1px solid rgb(184 155 114 / 20%);
+    transform: rotate(35deg);
+    box-shadow:
+        0 0 0 65px rgb(184 155 114 / 5%),
+        0 0 0 130px rgb(184 155 114 / 3%),
+        0 0 0 195px rgb(184 155 114 / 2%);
+}
+
+.consultation-home__content {
+    text-align: center;
+}
+
+.consultation-home .eyebrow {
+    color: var(--color-accent-light);
+}
+
+.consultation-home h2 {
+    font-size: clamp(2.7rem, 5vw, 5rem);
+    margin-block: 25px;
+}
+
+.consultation-home h2 em {
+    color: var(--color-accent-light);
+    font-weight: 400;
+}
+
+.consultation-home p {
+    max-width: 630px;
+    margin-inline: auto;
+    color: rgb(255 255 255 / 75%);
+}
+
+.consultation-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 34px;
+}
+
+@media (max-width: 550px) {
+    .consultation-home__actions {
+        flex-direction: column;
+    }
+}

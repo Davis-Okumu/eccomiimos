@@ -1,0 +1,122 @@
+CREATE TABLE `appointment_types` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    code VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    duration_minutes INT UNSIGNED NOT NULL,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    UNIQUE KEY (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `appointment_availability` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    administrator_id BIGINT UNSIGNED NOT NULL,
+    weekday TINYINT UNSIGNED NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    timezone VARCHAR(64) NOT NULL,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE CASCADE,
+    CHECK (weekday BETWEEN 0 AND 6),
+    CHECK (end_time > start_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `appointment_blackouts` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    starts_at DATETIME(6) NOT NULL,
+    ends_at DATETIME(6) NOT NULL,
+    reason VARCHAR(500) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE CASCADE,
+    CHECK (ends_at > starts_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `appointments` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    appointment_type_id BIGINT UNSIGNED NOT NULL,
+    client_id BIGINT UNSIGNED NULL,
+    property_id BIGINT UNSIGNED NULL,
+    project_id BIGINT UNSIGNED NULL,
+    service_id BIGINT UNSIGNED NULL,
+    assigned_admin_id BIGINT UNSIGNED NULL,
+    reference VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    contact_name VARCHAR(200) NOT NULL,
+    contact_email VARCHAR(254) NULL,
+    contact_phone VARCHAR(32) NULL,
+    starts_at DATETIME(6) NOT NULL,
+    ends_at DATETIME(6) NOT NULL,
+    timezone VARCHAR(64) NOT NULL,
+    meeting_mode VARCHAR(30) NOT NULL,
+    meeting_location VARCHAR(500) NULL,
+    meeting_url VARCHAR(1000) NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    client_notes TEXT NULL,
+    internal_notes TEXT NULL,
+    cancellation_reason TEXT NULL,
+    row_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`appointment_type_id`) REFERENCES `appointment_types` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`property_id`) REFERENCES `properties` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`assigned_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    UNIQUE KEY (`reference`),
+    KEY (`assigned_admin_id`, `starts_at`, `status`),
+    KEY (`client_id`, `starts_at`),
+    CHECK (ends_at > starts_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `appointment_history` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    appointment_id BIGINT UNSIGNED NOT NULL,
+    change_type VARCHAR(50) NOT NULL,
+    previous_values JSON NULL,
+    new_values JSON NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    client_id BIGINT UNSIGNED NULL,
+    reason TEXT NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`appointment_id`) REFERENCES `appointments` (`id`) ON DELETE RESTRICT,
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `appointment_reminders` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    appointment_id BIGINT UNSIGNED NOT NULL,
+    channel VARCHAR(30) NOT NULL,
+    scheduled_at DATETIME(6) NOT NULL,
+    sent_at DATETIME(6) NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    attempt_count INT UNSIGNED NOT NULL DEFAULT 0,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`appointment_id`) REFERENCES `appointments` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`appointment_id`, `channel`, `scheduled_at`),
+    KEY (`status`, `scheduled_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

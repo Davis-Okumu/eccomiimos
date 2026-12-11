@@ -1,0 +1,96 @@
+.adm-settings-workspace {
+    display: grid;
+    gap: 24px;
+}
+
+.adm-settings-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.adm-settings-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #eee9df;
+    color: #94764e;
+}
+
+.adm-settings-heading h2 {
+    margin: 0 0 7px;
+    color: #172c26;
+    font-size: 17px;
+}
+
+.adm-settings-heading p {
+    margin: 0;
+    color: #819085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.adm-brand-preview {
+    margin-top: 24px;
+    padding: 30px;
+    border-radius: 11px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.adm-brand-preview > span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.adm-brand-preview h2 {
+    margin: 15px 0;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.adm-brand-preview p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.adm-brand-accent {
+    width: 80px;
+    height: 3px;
+    margin-top: 22px;
+}
+
+.adm-settings-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid #dfe5de;
+    border-radius: 11px;
+    background: white;
+}
+
+.adm-settings-footer strong {
+    color: #172c26;
+    font-size: 14px;
+}
+
+.adm-settings-footer p {
+    margin: 7px 0 0;
+    color: #819085;
+    font-size: 12px;
+}
+
+.adm-settings-footer > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}

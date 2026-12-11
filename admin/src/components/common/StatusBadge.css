@@ -1,0 +1,43 @@
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.admin-status > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.admin-status--success {
+    color: #246346;
+    background: #e8f3eb;
+}
+
+.admin-status--warning {
+    color: #805a20;
+    background: #f8eedb;
+}
+
+.admin-status--danger {
+    color: #a13232;
+    background: #f9e8e8;
+}
+
+.admin-status--info {
+    color: #365f86;
+    background: #e8eff7;
+}
+
+.admin-status--neutral {
+    color: #626963;
+    background: #efefec;
+}

@@ -1,0 +1,87 @@
+.account-profile__identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.account-profile__avatar {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-background);
+    color: var(--color-primary);
+}
+
+.account-profile__identity h3 {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+}
+
+.account-profile__identity p {
+    font-size: .8rem;
+    color: var(--color-text-secondary);
+}
+
+.account-profile__form fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.account-profile__form label {
+    display: block;
+    margin-bottom: .5rem;
+    color: var(--color-primary);
+    font-size: .83rem;
+    font-weight: 600;
+}
+
+.account-profile__form input {
+    width: 100%;
+    min-height: 48px;
+    padding: .75rem;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    cursor: not-allowed;
+}
+
+.account-profile__form button {
+    justify-self: start;
+    grid-column: 1 / -1;
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.account-profile__security {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--color-background);
+    color: var(--color-primary);
+}
+
+.account-profile__security svg {
+    flex-shrink: 0;
+}
+
+.account-profile__security p {
+    color: var(--color-text-secondary);
+    font-size: .85rem;
+    margin-top: .4rem;
+}
+
+@media (max-width: 600px) {
+    .account-profile__form fieldset {
+        grid-template-columns: 1fr;
+    }
+}

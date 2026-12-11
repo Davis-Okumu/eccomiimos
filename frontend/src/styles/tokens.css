@@ -1,0 +1,125 @@
+:root {
+    color-scheme: light;
+
+    /* Brand identity */
+
+    --color-primary: #172c26;
+    --color-primary-dark: #10201b;
+    --color-primary-light: #29463c;
+
+    --color-accent: #b89b72;
+    --color-accent-dark: #8d704a;
+    --color-accent-light: #d8c4a7;
+
+    --color-background: #f5f2ec;
+    --color-surface: #ffffff;
+    --color-surface-muted: #ebe7df;
+
+    --color-text: #202420;
+    --color-text-secondary: #5e665f;
+    --color-text-muted: #747c74;
+    --color-text-inverse: #ffffff;
+
+    --color-border: #dcd6cb;
+    --color-border-light: #e9e5de;
+
+    --color-success: #28704d;
+    --color-warning: #946a2b;
+    --color-danger: #ad3737;
+    --color-info: #365f86;
+
+    /* Typography */
+
+    --font-heading:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    --font-body:
+        'Inter',
+        Arial,
+        sans-serif;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+
+    --heading-display:
+        clamp(3rem, 6vw, 6.5rem);
+
+    --heading-h1:
+        clamp(2.5rem, 5vw, 4.75rem);
+
+    --heading-h2:
+        clamp(2rem, 4vw, 3.5rem);
+
+    --heading-h3:
+        clamp(1.5rem, 2.5vw, 2rem);
+
+    --heading-h4: 1.25rem;
+
+    --line-height-heading: 1.15;
+    --line-height-body: 1.75;
+
+    /* Layout */
+
+    --container-width: 1320px;
+    --container-narrow: 860px;
+
+    --container-padding:
+        clamp(1.25rem, 4vw, 3.5rem);
+
+    --section-spacing:
+        clamp(4rem, 8vw, 8rem);
+
+    --header-height: 88px;
+
+    /* Spacing */
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    /* Borders and shadows */
+
+    --radius-sm: 3px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+    --radius-full: 999px;
+
+    --shadow-sm:
+        0 4px 16px rgb(23 44 38 / 5%);
+
+    --shadow-md:
+        0 12px 36px rgb(23 44 38 / 9%);
+
+    --shadow-lg:
+        0 24px 64px rgb(23 44 38 / 14%);
+
+    /* Motion */
+
+    --transition-fast: 160ms ease;
+    --transition-base: 250ms ease;
+
+    --transition-slow:
+        600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Layering */
+
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+}

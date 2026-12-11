@@ -1,0 +1,46 @@
+.website-not-found {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4rem, 9vw, 8rem) 0;
+    background: var(--color-background);
+    text-align: center;
+}
+
+.website-not-found__inner {
+    position: relative;
+    max-width: 850px;
+}
+
+.website-not-found__number {
+    font-family: var(--font-heading);
+    font-size: clamp(7rem, 19vw, 15rem);
+    line-height: .9;
+    color: var(--color-accent);
+    opacity: .65;
+    margin-bottom: 2rem;
+}
+
+.website-not-found h1 {
+    margin: 1rem 0;
+    color: var(--color-primary);
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.website-not-found p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--color-text-secondary);
+}
+
+.website-not-found__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.website-not-found__contact {
+    color: var(--color-primary);
+    font-size: .85rem;
+}

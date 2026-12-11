@@ -1,0 +1,132 @@
+.site-footer {
+    padding-top: 70px;
+    background: var(--color-primary-dark);
+    color: white;
+}
+
+.footer-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgb(255 255 255 / 15%);
+}
+
+.footer-intro .eyebrow {
+    color: var(--color-accent-light);
+    margin-bottom: 18px;
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-accent);
+    color: var(--color-accent-light);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+    padding-block: 55px;
+}
+
+.footer-company p {
+    max-width: 300px;
+    margin-block: 24px;
+    color: rgb(255 255 255 / 65%);
+    font-size: 0.875rem;
+}
+
+.footer-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent-light);
+    font-size: 0.8rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+}
+
+.footer-links a,
+.footer-legal a {
+    color: rgb(255 255 255 / 65%);
+    font-size: 0.8rem;
+}
+
+.footer-links a:hover,
+.footer-legal a:hover {
+    color: var(--color-accent-light);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-block: 24px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    font-size: 0.7rem;
+    color: rgb(255 255 255 / 60%);
+}
+
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-accent-light);
+}
+
+.footer-top svg {
+    transform: rotate(-90deg);
+}
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-company {
+        grid-column: 1 / -1;
+    }
+
+    .footer-grid {
+        gap: 30px 20px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

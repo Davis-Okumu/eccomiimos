@@ -1,0 +1,47 @@
+.admin-feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    padding: 28px 18px;
+    text-align: center;
+}
+
+.admin-feedback__icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    background: var(--admin-background);
+    color: var(--admin-accent-dark);
+}
+
+.admin-feedback h3 {
+    color: var(--admin-primary);
+    font-size: 14px;
+}
+
+.admin-feedback p {
+    max-width: 370px;
+    color: var(--admin-text-muted);
+    font-size: 12px;
+}
+
+.admin-feedback__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--admin-border);
+    border-top-color: var(--admin-primary);
+    border-radius: 50%;
+    animation: admin-spin .8s linear infinite;
+}
+
+@keyframes admin-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

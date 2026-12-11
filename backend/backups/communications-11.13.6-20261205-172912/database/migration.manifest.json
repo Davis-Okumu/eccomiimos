@@ -1,0 +1,325 @@
+{
+    "schemaVersion":  1,
+    "project":  "ECCOMIIMOS",
+    "database":  "eccomiimos",
+    "engine":  "MySQL 8",
+    "storageEngine":  "InnoDB",
+    "charset":  "utf8mb4",
+    "collation":  "utf8mb4_0900_ai_ci",
+    "databaseTimezone":  "UTC",
+    "businessTimezone":  "Africa/Nairobi",
+    "defaultCurrency":  "KES",
+    "executionPolicy":  "deferred",
+    "migrations":  [
+                       {
+                           "version":  1,
+                           "name":  "administrators",
+                           "filename":  "001_administrators.sql"
+                       },
+                       {
+                           "version":  2,
+                           "name":  "admin_authentication",
+                           "filename":  "002_admin_authentication.sql"
+                       },
+                       {
+                           "version":  3,
+                           "name":  "roles_permissions",
+                           "filename":  "003_roles_permissions.sql"
+                       },
+                       {
+                           "version":  4,
+                           "name":  "clients",
+                           "filename":  "004_clients.sql"
+                       },
+                       {
+                           "version":  5,
+                           "name":  "client_authentication",
+                           "filename":  "005_client_authentication.sql"
+                       },
+                       {
+                           "version":  6,
+                           "name":  "locations",
+                           "filename":  "006_locations.sql"
+                       },
+                       {
+                           "version":  7,
+                           "name":  "property_types",
+                           "filename":  "007_property_types.sql"
+                       },
+                       {
+                           "version":  8,
+                           "name":  "amenities",
+                           "filename":  "008_amenities.sql"
+                       },
+                       {
+                           "version":  9,
+                           "name":  "media",
+                           "filename":  "009_media.sql"
+                       },
+                       {
+                           "version":  10,
+                           "name":  "properties",
+                           "filename":  "010_properties.sql"
+                       },
+                       {
+                           "version":  11,
+                           "name":  "property_relationships",
+                           "filename":  "011_property_relationships.sql"
+                       },
+                       {
+                           "version":  12,
+                           "name":  "property_sales",
+                           "filename":  "012_property_sales.sql"
+                       },
+                       {
+                           "version":  13,
+                           "name":  "services",
+                           "filename":  "013_services.sql"
+                       },
+                       {
+                           "version":  14,
+                           "name":  "construction",
+                           "filename":  "014_construction.sql"
+                       },
+                       {
+                           "version":  15,
+                           "name":  "projects",
+                           "filename":  "015_projects.sql"
+                       },
+                       {
+                           "version":  16,
+                           "name":  "milestones",
+                           "filename":  "016_milestones.sql"
+                       },
+                       {
+                           "version":  17,
+                           "name":  "tasks",
+                           "filename":  "017_tasks.sql"
+                       },
+                       {
+                           "version":  18,
+                           "name":  "leads",
+                           "filename":  "018_leads.sql"
+                       },
+                       {
+                           "version":  19,
+                           "name":  "enquiries",
+                           "filename":  "019_enquiries.sql"
+                       },
+                       {
+                           "version":  20,
+                           "name":  "appointments",
+                           "filename":  "020_appointments.sql"
+                       },
+                       {
+                           "version":  21,
+                           "name":  "quotations",
+                           "filename":  "021_quotations.sql"
+                       },
+                       {
+                           "version":  22,
+                           "name":  "contracts",
+                           "filename":  "022_contracts.sql"
+                       },
+                       {
+                           "version":  23,
+                           "name":  "invoices",
+                           "filename":  "023_invoices.sql"
+                       },
+                       {
+                           "version":  24,
+                           "name":  "payments",
+                           "filename":  "024_payments.sql"
+                       },
+                       {
+                           "version":  25,
+                           "name":  "expenses",
+                           "filename":  "025_expenses.sql"
+                       },
+                       {
+                           "version":  26,
+                           "name":  "contractors",
+                           "filename":  "026_contractors.sql"
+                       },
+                       {
+                           "version":  27,
+                           "name":  "suppliers",
+                           "filename":  "027_suppliers.sql"
+                       },
+                       {
+                           "version":  28,
+                           "name":  "procurement",
+                           "filename":  "028_procurement.sql"
+                       },
+                       {
+                           "version":  29,
+                           "name":  "documents",
+                           "filename":  "029_documents.sql"
+                       },
+                       {
+                           "version":  30,
+                           "name":  "blog",
+                           "filename":  "030_blog.sql"
+                       },
+                       {
+                           "version":  31,
+                           "name":  "pages",
+                           "filename":  "031_pages.sql"
+                       },
+                       {
+                           "version":  32,
+                           "name":  "testimonials",
+                           "filename":  "032_testimonials.sql"
+                       },
+                       {
+                           "version":  33,
+                           "name":  "faqs",
+                           "filename":  "033_faqs.sql"
+                       },
+                       {
+                           "version":  34,
+                           "name":  "notifications",
+                           "filename":  "034_notifications.sql"
+                       },
+                       {
+                           "version":  35,
+                           "name":  "communications",
+                           "filename":  "035_communications.sql"
+                       },
+                       {
+                           "version":  36,
+                           "name":  "reports",
+                           "filename":  "036_reports.sql"
+                       },
+                       {
+                           "version":  37,
+                           "name":  "audit",
+                           "filename":  "037_audit.sql"
+                       },
+                       {
+                           "version":  38,
+                           "name":  "settings",
+                           "filename":  "038_settings.sql"
+                       },
+                       {
+                           "version":  39,
+                           "name":  "background_jobs",
+                           "filename":  "039_background_jobs.sql"
+                       },
+                       {
+                           "version":  40,
+                           "name":  "idempotency",
+                           "filename":  "040_idempotency.sql"
+                       },
+                       {
+                           "version":  41,
+                           "name":  "cross_schema_relationships",
+                           "filename":  "041_cross_schema_relationships.sql"
+                       },
+                       {
+                           "version":  42,
+                           "name":  "communication_eligibility",
+                           "filename":  "042_communication_eligibility.sql"
+                       },
+                       {
+                           "version":  43,
+                           "name":  "communication_fingerprint_keys",
+                           "filename":  "043_communication_fingerprint_keys.sql"
+                       },
+                       {
+                           "version":  44,
+                           "name":  "communication_suppression_history",
+                           "filename":  "044_communication_suppression_history.sql"
+                       },
+                       {
+                           "version":  45,
+                           "name":  "communication_delivery_jobs",
+                           "filename":  "045_communication_delivery_jobs.sql"
+                       },
+                       {
+                           "version":  46,
+                           "name":  "communication_dispatch_records",
+                           "filename":  "046_communication_dispatch_records.sql"
+                       },
+                       {
+                           "version":  47,
+                           "name":  "communication_webhook_inbox",
+                           "filename":  "047_communication_webhook_inbox.sql"
+                       },
+                       {
+                           "version":  48,
+                           "name":  "newsletter_protected_delivery",
+                           "filename":  "048_newsletter_protected_delivery.sql"
+                       },
+                       {
+                           "version":  49,
+                           "name":  "campaign_processing",
+                           "filename":  "049_campaign_processing.sql"
+                       },
+                       {
+                           "version":  50,
+                           "name":  "campaign_recovery",
+                           "filename":  "050_campaign_recovery.sql"
+                       },
+                       {
+                           "version":  51,
+                           "name":  "property_offer_negotiations",
+                           "filename":  "051_property_offer_negotiations.sql"
+                       },
+                       {
+                           "version":  52,
+                           "name":  "property_reservation_terms",
+                           "filename":  "052_property_reservation_terms.sql"
+                       },
+                       {
+                           "version":  53,
+                           "name":  "reservation_payment_allocations",
+                           "filename":  "053_reservation_payment_allocations.sql"
+                       },
+                       {
+                           "version":  54,
+                           "name":  "reservation_deposit_transfers",
+                           "filename":  "054_reservation_deposit_transfers.sql"
+                       },
+                       {
+                           "version":  55,
+                           "name":  "property_sale_finalization",
+                           "filename":  "055_property_sale_finalization.sql"
+                       },
+                       {
+                           "version":  56,
+                           "name":  "commercial_authorization_proofs",
+                           "filename":  "056_commercial_authorization_proofs.sql"
+                       },
+                       {
+                           "version":  57,
+                           "name":  "commercial_clearance_evidence",
+                           "filename":  "057_commercial_clearance_evidence.sql"
+                       },
+                       {
+                           "version":  58,
+                           "name":  "commercial_clearance_administrators",
+                           "filename":  "058_commercial_clearance_administrators.sql"
+                       },
+                       {
+                           "version":  59,
+                           "name":  "commercial_evidence_sources",
+                           "filename":  "059_commercial_evidence_sources.sql"
+                       },
+                       {
+                           "version":  60,
+                           "name":  "commercial_proof_operation_expansion",
+                           "filename":  "060_commercial_proof_operation_expansion.sql"
+                       },
+                       {
+                           "version":  61,
+                           "name":  "online_payment_intents",
+                           "filename":  "061_online_payment_intents.sql"
+                       },
+                       {
+                           "version":  62,
+                           "name":  "online_payment_provider_selection",
+                           "filename":  "062_online_payment_provider_selection.sql"
+                       }
+                   ]
+}

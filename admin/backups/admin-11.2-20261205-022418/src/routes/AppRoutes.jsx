@@ -1,0 +1,50 @@
+import {
+    Route,
+    Routes,
+} from 'react-router-dom';
+
+import AdminAccessGate from '../features/auth/AdminAccessGate.jsx';
+import AdminLayout from '../layouts/AdminLayout.jsx';
+
+import LoginPage from '../pages/auth/LoginPage.jsx';
+import DashboardPage from '../pages/dashboard/DashboardPage.jsx';
+
+import ModulePreviewPage from '../pages/errors/ModulePreviewPage.jsx';
+import NotFoundPage from '../pages/errors/NotFoundPage.jsx';
+
+import {
+    navigationItems,
+} from '../constants/navigation.constants.js';
+
+export default function AppRoutes() {
+    return (
+        <Routes>
+            <Route path="/login" element={<LoginPage />} />
+
+            <Route element={<AdminAccessGate />}>
+                <Route element={<AdminLayout />}>
+                    <Route
+                        index
+                        element={<DashboardPage />}
+                    />
+
+                    {navigationItems
+                        .filter(item => item.path !== '/')
+                        .map(item => (
+                            <Route
+                                key={item.path}
+                                path={item.path.slice(1)}
+                                element={<ModulePreviewPage />}
+                            />
+                        ))
+                    }
+
+                    <Route
+                        path="*"
+                        element={<NotFoundPage />}
+                    />
+                </Route>
+            </Route>
+        </Routes>
+    );
+}

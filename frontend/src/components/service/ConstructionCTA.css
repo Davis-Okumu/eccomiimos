@@ -1,0 +1,43 @@
+.construction-cta {
+    padding-block: clamp(55px, 7vw, 100px);
+    background: #e9e2d6;
+}
+
+.construction-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.construction-cta h2 {
+    max-width: 720px;
+    margin-block: 16px;
+    color: #172c26;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.construction-cta p {
+    color: #536159;
+    line-height: 1.8;
+}
+
+.construction-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 54px;
+    padding: 16px 24px;
+    background: #172c26;
+    color: white;
+    font-size: .8rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .construction-cta__inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

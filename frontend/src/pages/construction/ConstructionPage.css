@@ -1,0 +1,154 @@
+.construction-intro {
+    background: white;
+}
+
+.construction-intro__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(35px, 7vw, 100px);
+}
+
+.construction-intro__image {
+    position: relative;
+    min-height: 480px;
+    background: #dcd6cb;
+}
+
+.construction-intro__image > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.construction-intro__caption {
+    position: absolute;
+    right: -20px;
+    bottom: 25px;
+    display: grid;
+    gap: 10px;
+    padding: 25px;
+    background: #172c26;
+    color: white;
+}
+
+.construction-intro__caption span {
+    font-size: .75rem;
+    color: #d6bd9b;
+}
+
+.construction-intro__caption strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.construction-intro__content h2 {
+    margin-block: 20px;
+    color: #172c26;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.construction-intro__content p {
+    margin-bottom: 18px;
+    color: #65716a;
+    line-height: 1.9;
+}
+
+.construction-intro__values {
+    display: grid;
+    gap: 15px;
+    margin-block: 28px;
+}
+
+.construction-intro__values span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #172c26;
+    font-size: .85rem;
+}
+
+.construction-intro__values svg {
+    flex-shrink: 0;
+    color: #92754d;
+}
+
+.construction-intro__content > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #172c26;
+    color: white;
+    font-size: .8rem;
+}
+
+.construction-collection {
+    background: #f5f2ec;
+    scroll-margin-top: 110px;
+}
+
+.construction-collection__heading {
+    max-width: 720px;
+    margin-bottom: 30px;
+}
+
+.construction-collection__heading h2 {
+    margin-block: 16px;
+    color: #172c26;
+}
+
+.construction-collection__heading p {
+    color: #65716a;
+    line-height: 1.8;
+}
+
+.construction-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.construction-demo-note {
+    margin-bottom: 25px;
+    padding: 14px 18px;
+    border-left: 3px solid #b89b72;
+    background: #ece7dd;
+    color: #66583f;
+    font-size: .75rem;
+    line-height: 1.7;
+}
+
+.construction-empty {
+    padding: 55px 25px;
+    background: white;
+    text-align: center;
+    color: #65716a;
+}
+
+@media (max-width: 950px) {
+    .construction-intro__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .construction-intro__caption {
+        right: 15px;
+    }
+
+    .construction-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .construction-intro__image {
+        min-height: 340px;
+    }
+
+    .construction-services-grid {
+        grid-template-columns: 1fr;
+    }
+}

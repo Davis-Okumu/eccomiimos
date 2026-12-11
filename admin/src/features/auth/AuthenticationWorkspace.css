@@ -1,0 +1,118 @@
+.ecc-auth-workspace {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+    color: var(--color-text, inherit);
+}
+
+.ecc-auth-workspace h3,
+.ecc-auth-workspace h4,
+.ecc-auth-workspace p {
+    margin: 0;
+}
+
+.ecc-auth-workspace p,
+.ecc-auth-requirements {
+    font-size: .875rem;
+    line-height: 1.65;
+}
+
+.ecc-auth-workspace form {
+    display: grid;
+    gap: 1rem;
+}
+
+.ecc-auth-field {
+    display: grid;
+    gap: .5rem;
+}
+
+.ecc-auth-field span {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.ecc-auth-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: .75rem .875rem;
+    color: inherit;
+    background: var(--color-surface, transparent);
+    border: 1px solid var(--color-border, #b7b7b7);
+    border-radius: var(--radius-md, 8px);
+    font: inherit;
+}
+
+.ecc-auth-field input:focus-visible,
+.ecc-auth-workspace button:focus-visible {
+    outline: 2px solid var(--color-primary, #567361);
+    outline-offset: 3px;
+}
+
+.ecc-auth-workspace button {
+    min-height: 44px;
+    padding: .75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-primary, #263c31);
+    color: var(--color-text-inverse, #fff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ecc-auth-workspace .ecc-auth-secondary {
+    background: transparent;
+    color: inherit;
+    border-color: var(--color-border, #b7b7b7);
+}
+
+.ecc-auth-workspace button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.ecc-auth-section {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border, #b7b7b7);
+    border-radius: var(--radius-md, 8px);
+}
+
+.ecc-auth-message {
+    padding: 1rem;
+    border: 1px solid var(--color-border, #b7b7b7);
+    border-radius: var(--radius-md, 8px);
+}
+
+.ecc-auth-secret {
+    padding: .75rem;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--color-border, #b7b7b7);
+    border-radius: 6px;
+}
+
+.ecc-auth-requirements {
+    padding-left: 1.25rem;
+    margin: 0;
+}
+
+.ecc-auth-recovery-codes {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(110px, 1fr));
+    gap: .75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ecc-auth-recovery-codes li {
+    padding: .75rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border, #b7b7b7);
+    overflow-wrap: anywhere;
+}

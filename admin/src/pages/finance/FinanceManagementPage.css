@@ -1,0 +1,196 @@
+.finance-workspace {
+    gap: 24px;
+}
+
+.finance-hero {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 245px;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 15px;
+    color: white;
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            #ffffff10,
+            transparent 38%
+        ),
+        linear-gradient(120deg, #172c26, #294a3d);
+}
+
+.finance-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.finance-hero .crm-eyebrow {
+    color: #d5b98e;
+}
+
+.finance-hero h1 {
+    margin: 12px 0;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.finance-hero p {
+    margin: 0 0 25px;
+    max-width: 560px;
+    color: #d4e0d7;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.finance-hero-art {
+    display: grid;
+    place-items: center;
+    width: 185px;
+    height: 185px;
+    flex-shrink: 0;
+    margin-left: 24px;
+    border: 1px solid #d5b98e50;
+    border-radius: 50%;
+    color: #d5b98e;
+    background: #ffffff06;
+    box-shadow: 0 0 0 22px #ffffff05;
+}
+
+.finance-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.finance-stat-grid article {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e0e5de;
+    border-radius: 12px;
+    background: white;
+}
+
+.finance-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #607266;
+    font-size: 12px;
+}
+
+.finance-stat-top svg {
+    flex-shrink: 0;
+    color: #92764f;
+}
+
+.finance-stat-grid article > strong {
+    display: block;
+    margin: 20px 0 12px;
+    color: #172c26;
+    font-size: clamp(18px, 2vw, 27px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-stat-grid small {
+    color: #889189;
+    font-size: 11px;
+}
+
+.finance-record-count {
+    padding: 8px 12px;
+    background: #f3f5f1;
+    color: #607266;
+    border-radius: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.finance-record-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f0ebe1;
+    color: #8c724d;
+}
+
+.finance-table {
+    min-width: 850px;
+}
+
+.finance-amount {
+    white-space: nowrap;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-table .crm-status--paid {
+    background: #e5f2e9;
+    color: #2b704a;
+}
+
+.finance-table .crm-status--partially-paid,
+.finance-table .crm-status--reserved,
+.finance-table .crm-status--requested {
+    background: #fbefdb;
+    color: #946a2b;
+}
+
+.finance-table .crm-status--confirmed,
+.finance-table .crm-status--available,
+.finance-table .crm-status--approved {
+    background: #e5f2e9;
+    color: #2b704a;
+}
+
+.finance-table .crm-status--overdue,
+.finance-table .crm-status--failed,
+.finance-table .crm-status--rejected {
+    background: #fae9e9;
+    color: #a04444;
+}
+
+.finance-table .crm-status--contracted {
+    background: #e8eff8;
+    color: #365f86;
+}
+
+@media (max-width: 1100px) {
+    .finance-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .finance-hero {
+        padding: 26px;
+    }
+
+    .finance-hero-art {
+        display: none;
+    }
+
+    .finance-stat-grid {
+        gap: 10px;
+    }
+
+    .finance-stat-grid article {
+        padding: 16px;
+    }
+
+    .finance-stat-top {
+        align-items: flex-start;
+    }
+
+    .finance-stat-grid article > strong {
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,77 @@
+.interior-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 340px;
+    overflow: hidden;
+    background: #172c26;
+    color: white;
+}
+
+.interior-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.interior-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgb(13 31 24 / 94%),
+        rgb(13 31 24 / 58%)
+    );
+}
+
+.interior-hero__content {
+    padding-block: 50px 65px;
+}
+
+.interior-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 70%);
+}
+
+.interior-breadcrumbs > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.interior-hero .eyebrow {
+    color: #dfccb0;
+}
+
+.interior-hero h1 {
+    margin-block: 16px;
+    font-size: clamp(2.7rem, 5vw, 4.7rem);
+    font-weight: 400;
+}
+
+.interior-hero p {
+    max-width: 620px;
+    color: rgb(255 255 255 / 78%);
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .interior-hero {
+        min-height: 300px;
+    }
+
+    .interior-hero__content {
+        padding-block: 32px 45px;
+    }
+}

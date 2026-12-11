@@ -1,0 +1,37 @@
+CREATE TABLE `property_types` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    parent_id BIGINT UNSIGNED NULL,
+    name VARCHAR(150) NOT NULL,
+    slug VARCHAR(180) NOT NULL,
+    description TEXT NULL,
+    icon VARCHAR(100) NULL,
+    sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`parent_id`) REFERENCES `property_types` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `property_features` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    property_type_id BIGINT UNSIGNED NULL,
+    code VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    value_type VARCHAR(30) NOT NULL,
+    unit VARCHAR(50) NULL,
+    options_json JSON NULL,
+    is_filterable TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    is_required TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`property_type_id`) REFERENCES `property_types` (`id`) ON DELETE RESTRICT,
+    UNIQUE KEY (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

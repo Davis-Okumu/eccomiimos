@@ -1,0 +1,23 @@
+.preview-page {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+}
+
+.preview-page h1 {
+    margin-block: 22px;
+    color: var(--color-primary);
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+}
+
+.preview-page p {
+    color: var(--color-text-secondary);
+}
+
+.preview-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}

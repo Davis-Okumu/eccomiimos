@@ -1,0 +1,83 @@
+html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+    min-width: 280px;
+}
+
+#root {
+    isolation: isolate;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+::selection {
+    background: var(--color-accent-light);
+    color: var(--color-primary-dark);
+}
+
+.account-main,
+.account-section,
+.public-layout__main {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+    .account-section__heading {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

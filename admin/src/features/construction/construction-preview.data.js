@@ -1,0 +1,93 @@
+export const initialConstructionRecords = {
+    categories: [
+        {
+            id: 'demo-category-1',
+            title: 'Residential',
+            description: 'Residential construction services.',
+            status: 'active',
+        },
+        {
+            id: 'demo-category-2',
+            title: 'Commercial',
+            description: 'Commercial construction services.',
+            status: 'active',
+        },
+        {
+            id: 'demo-category-3',
+            title: 'Renovations',
+            description: 'Building improvements and remodelling.',
+            status: 'active',
+        },
+    ],
+    services: [
+        {
+            id: 'demo-service-1',
+            title: 'Residential construction',
+            categoryId: 'demo-category-1',
+            description: 'Illustrative residential construction service.',
+            scope: 'Planning, coordination and construction.',
+            status: 'published',
+            mediaIds: [],
+        },
+        {
+            id: 'demo-service-2',
+            title: 'Commercial construction',
+            categoryId: 'demo-category-2',
+            description: 'Illustrative commercial development service.',
+            scope: 'Commercial buildings and project coordination.',
+            status: 'draft',
+            mediaIds: [],
+        },
+    ],
+    projects: [
+        {
+            id: 'demo-project-1',
+            title: 'Contemporary residence',
+            categoryId: 'demo-category-1',
+            location: 'Nairobi',
+            description: 'Illustrative project, not an actual company development.',
+            status: 'ongoing',
+            progress: 45,
+            mediaIds: [],
+        },
+        {
+            id: 'demo-project-2',
+            title: 'Commercial development',
+            categoryId: 'demo-category-2',
+            location: 'Kiambu',
+            description: 'Illustrative planned development.',
+            status: 'planned',
+            progress: 0,
+            mediaIds: [],
+        },
+    ],
+    milestones: [
+        {
+            id: 'demo-milestone-1',
+            projectId: 'demo-project-1',
+            title: 'Foundation works',
+            description: 'Illustrative construction milestone.',
+            status: 'completed',
+            progress: 100,
+        },
+        {
+            id: 'demo-milestone-2',
+            projectId: 'demo-project-1',
+            title: 'Structural works',
+            description: 'Illustrative construction milestone.',
+            status: 'in-progress',
+            progress: 40,
+        },
+    ],
+    requests: [
+        {
+            id: 'demo-request-1',
+            title: 'Proposed residential development',
+            location: 'Kiambu',
+            description: 'Illustrative request for residential construction.',
+            budget: 8500000,
+            status: 'new',
+            notes: '',
+        },
+    ],
+};

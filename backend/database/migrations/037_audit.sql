@@ -1,0 +1,81 @@
+CREATE TABLE `audit_logs` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    client_id BIGINT UNSIGNED NULL,
+    actor_type VARCHAR(30) NOT NULL,
+    `action` VARCHAR(100) NOT NULL,
+    resource_type VARCHAR(100) NOT NULL,
+    resource_id VARCHAR(100) NULL,
+    outcome VARCHAR(30) NOT NULL,
+    severity VARCHAR(30) NOT NULL,
+    request_id CHAR(36) NULL,
+    ip_address VARBINARY(16) NULL,
+    before_json JSON NULL,
+    after_json JSON NULL,
+    metadata_json JSON NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    KEY (`resource_type`, `resource_id`, `created_at`),
+    KEY (`administrator_id`, `created_at`),
+    KEY (`client_id`, `created_at`),
+    KEY (`severity`, `created_at`),
+    KEY (`request_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `security_events` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    administrator_id BIGINT UNSIGNED NULL,
+    client_id BIGINT UNSIGNED NULL,
+    event_type VARCHAR(100) NOT NULL,
+    severity VARCHAR(30) NOT NULL,
+    ip_address VARBINARY(16) NULL,
+    request_id CHAR(36) NULL,
+    metadata_json JSON NULL,
+    resolved_at DATETIME(6) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`administrator_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    KEY (`event_type`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `data_subject_requests` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    client_id BIGINT UNSIGNED NULL,
+    assigned_admin_id BIGINT UNSIGNED NULL,
+    request_type VARCHAR(50) NOT NULL,
+    description TEXT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    verified_at DATETIME(6) NULL,
+    due_at DATETIME(6) NULL,
+    completed_at DATETIME(6) NULL,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL,
+    FOREIGN KEY (`assigned_admin_id`) REFERENCES `administrators` (`id`) ON DELETE SET NULL,
+    KEY (`status`, `due_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `data_retention_policies` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_id` CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    resource_type VARCHAR(100) NOT NULL,
+    retention_days INT UNSIGNED NOT NULL,
+    disposal_method VARCHAR(50) NOT NULL,
+    is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `created_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `updated_at` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`public_id`),
+    UNIQUE KEY (`resource_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

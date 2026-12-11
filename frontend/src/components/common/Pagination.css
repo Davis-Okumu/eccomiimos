@@ -1,0 +1,38 @@
+.pagination,
+.pagination > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination {
+    margin-top: 40px;
+}
+
+.pagination button {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid #ddd9d0;
+    background: white;
+    color: #172c26;
+}
+
+.pagination button.is-current {
+    background: #172c26;
+    border-color: #172c26;
+    color: white;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination__ellipsis {
+    color: #68736d;
+}

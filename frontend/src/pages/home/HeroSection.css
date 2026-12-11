@@ -1,0 +1,145 @@
+.home-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 820px;
+    min-height: max(720px, 94svh);
+    overflow: hidden;
+    background: #172c26;
+    color: white;
+}
+
+.home-hero__image,
+.home-hero__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.home-hero__image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-hero__overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgb(10 24 19 / 88%) 0%,
+            rgb(10 24 19 / 64%) 40%,
+            rgb(10 24 19 / 15%) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgb(0 0 0 / 35%),
+            transparent 35%,
+            rgb(0 0 0 / 24%)
+        );
+}
+
+.home-hero__container {
+    padding-top: calc(var(--header-height) + 70px);
+    padding-bottom: 120px;
+}
+
+.home-hero__content {
+    max-width: 920px;
+    animation: hero-reveal 850ms ease both;
+}
+
+.home-hero .eyebrow {
+    color: var(--color-accent-light);
+    margin-bottom: 26px;
+}
+
+.home-hero h1 {
+    font-size: clamp(3rem, 5.8vw, 6.1rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.home-hero h1 em {
+    display: block;
+    color: #dfccb0;
+    font-weight: 400;
+}
+
+.home-hero p {
+    max-width: 550px;
+    margin-top: 28px;
+    color: rgb(255 255 255 / 83%);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 38px;
+}
+
+.home-hero__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 60px;
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 75%);
+}
+
+.home-hero__bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-hero__scroll-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 50%;
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .home-hero {
+        min-height: 760px;
+    }
+
+    .home-hero__container {
+        padding-top: 135px;
+        padding-bottom: 95px;
+    }
+
+    .home-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 340px;
+    }
+
+    .home-hero__caption {
+        display: none;
+    }
+
+    .home-hero__overlay {
+        background: rgb(10 24 19 / 70%);
+    }
+}

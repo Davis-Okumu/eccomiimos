@@ -1,0 +1,200 @@
+import {
+    createEmailProvider,
+} from '../providers/email/email.provider.js';
+
+import {
+    createSmsProvider,
+} from '../providers/sms/sms.provider.js';
+
+import {
+    normalizeProviderMessage,
+} from '../providers/provider.contract.js';
+
+import {
+    assertDeliveryChannel,
+    assertDeliveryActivationAllowed,
+} from './delivery.policy.js';
+
+const registeredProviders = new WeakSet();
+
+function assertAccountKey(value) {
+    if (
+        typeof value !== 'string' ||
+        !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(value)
+    ) {
+        throw new TypeError(
+            'Invalid provider account key.',
+        );
+    }
+
+    return value;
+}
+
+export function createDeliveryProviderBinding({
+    channel,
+    name,
+    accountKey,
+    transport,
+    supportsIdempotency = false,
+    supportsWebhooks = false,
+}) {
+    assertDeliveryChannel(channel);
+    assertAccountKey(accountKey);
+
+    const factory = channel === 'email'
+        ? createEmailProvider
+        : createSmsProvider;
+
+    const provider = factory({
+        name,
+        transport,
+        supportsIdempotency,
+        supportsWebhooks,
+    });
+
+    const binding = Object.freeze({
+        channel,
+        name: provider.name,
+        accountKey,
+        capabilities: provider.capabilities,
+
+        async send() {
+            assertDeliveryActivationAllowed();
+        },
+    });
+
+    registeredProviders.add(binding);
+
+    return binding;
+}
+
+export function createDeliveryProviderDirectory() {
+    const providers = new Map();
+
+    let sealed = false;
+
+    function register(binding) {
+        if (sealed) {
+            throw new Error(
+                'Delivery provider directory is sealed.',
+            );
+        }
+
+        if (!registeredProviders.has(binding)) {
+            throw new TypeError(
+                'Factory-created provider binding required.',
+            );
+        }
+
+        const key = JSON.stringify([
+            binding.channel,
+            binding.name,
+            binding.accountKey,
+        ]);
+
+        if (providers.has(key)) {
+            throw new Error(
+                'Delivery provider account already registered.',
+            );
+        }
+
+        providers.set(key, binding);
+    }
+
+    function seal() {
+        sealed = true;
+    }
+
+    function resolve({
+        channel,
+        name,
+        accountKey,
+    }) {
+        if (!sealed) {
+            throw new Error(
+                'Delivery provider directory is not sealed.',
+            );
+        }
+
+        assertDeliveryChannel(channel);
+        assertAccountKey(accountKey);
+
+        const key = JSON.stringify([
+            channel,
+            name,
+            accountKey,
+        ]);
+
+        const provider = providers.get(key);
+
+        if (!provider) {
+            throw new Error(
+                'Configured delivery provider unavailable.',
+            );
+        }
+
+        return provider;
+    }
+
+    function inspect() {
+        return Object.freeze(
+            Array.from(providers.values(), (provider) =>
+                Object.freeze({
+                    channel: provider.channel,
+                    name: provider.name,
+                    accountKey: provider.accountKey,
+                    capabilities: provider.capabilities,
+                }),
+            ),
+        );
+    }
+
+    return Object.freeze({
+        register,
+        seal,
+        resolve,
+        inspect,
+    });
+}
+
+export function inspectDeliveryProviderMessage(
+    binding,
+    message,
+) {
+    if (!registeredProviders.has(binding)) {
+        throw new TypeError(
+            'Factory-created provider binding required.',
+        );
+    }
+
+    normalizeProviderMessage(
+        message,
+        binding.channel,
+    );
+
+    return Object.freeze({
+        valid: true,
+        channel: binding.channel,
+        provider: binding.name,
+        providerAccountKey: binding.accountKey,
+        dispatchAllowed: false,
+    });
+}
+
+export async function dispatchThroughDeliveryProvider() {
+    assertDeliveryActivationAllowed();
+}
+
+export function getDeliveryProviderCapabilities() {
+    return Object.freeze({
+        existingEmailFactoryIntegration: true,
+        existingSmsFactoryIntegration: true,
+        providerAccountDirectory: true,
+        sealedProviderRegistration: true,
+        structuralMessageValidation: true,
+        providerTransportAuthenticated: false,
+        concreteProviderAdapterConfigured: false,
+        providerRequestsEnabled: false,
+        runtimeVerified: false,
+    });
+}

@@ -1,0 +1,42 @@
+.account-access-gate {
+    display: grid;
+    place-items: center;
+    min-height: 550px;
+    padding: 3rem 1.25rem;
+    background: var(--color-background);
+    text-align: center;
+}
+
+.account-access-gate__content {
+    max-width: 650px;
+}
+
+.account-access-gate__icon {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1.75rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-accent-light);
+}
+
+.account-access-gate h1 {
+    margin: 1rem 0;
+    color: var(--color-primary);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.account-access-gate p {
+    color: var(--color-text-secondary);
+}
+
+.account-access-gate a {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1.75rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}

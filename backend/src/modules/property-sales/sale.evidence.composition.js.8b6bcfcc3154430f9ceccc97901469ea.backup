@@ -1,0 +1,106 @@
+import {
+    createComposedCommercialSecurity,
+    COMMERCIAL_ACTIVATION_ENABLED,
+} from './commercial.composition.js';
+
+import {
+    createSaleApplication,
+} from './sale.application.js';
+
+import {
+    createPersistedSaleEvidenceVerifiers,
+} from './sale.evidence.service.js';
+
+import {
+    createClearanceAdministration,
+} from './sale.evidence.admin.service.js';
+
+import {
+    createClearanceActorBinding,
+} from './sale.evidence.actor.js';
+
+export function createPersistedSaleApplication({
+    security = createComposedCommercialSecurity(),
+
+    verifyAuthoritativeEvidence,
+
+    verifyApprovalEvidence,
+
+    authorizeClearanceAdministrator,
+
+    assertClearanceMutationProof,
+} = {}) {
+    const actorBinding =
+        createClearanceActorBinding({
+            assertFreshOperationAuthorization:
+                security.assertFreshOperationAuthorization,
+        });
+
+    const evidence =
+        createPersistedSaleEvidenceVerifiers({
+            verifyAuthoritativeEvidence,
+
+            resolveExecutingAdministrator:
+                actorBinding.resolve,
+        });
+
+    const administration =
+        createClearanceAdministration({
+            authorizeClearanceAdministrator,
+            assertClearanceMutationProof,
+            verifyApprovalEvidence,
+        });
+
+    const application = createSaleApplication({
+        security,
+
+        verifyConversionEvidence:
+            evidence.verifyConversionEvidence,
+
+        verifyLegalCompletionEvidence:
+            evidence.verifyLegalCompletionEvidence,
+
+        verifyExternalFinancialEvidence:
+            evidence.verifyExternalFinancialEvidence,
+
+        verifyOwnershipTransferEvidence:
+            evidence.verifyOwnershipTransferEvidence,
+    });
+
+    return Object.freeze({
+        security,
+
+        sales: application.sales,
+
+        lifecycle: application.lifecycle,
+
+        clearanceAdministration:
+            administration,
+
+        /*
+         * Internal lifecycle integration only.
+         * Never expose this function as an HTTP handler.
+         */
+        withClearanceActor:
+            actorBinding.withBoundActor,
+
+        activationEnabled:
+            COMMERCIAL_ACTIVATION_ENABLED,
+    });
+}
+
+export const PERSISTED_SALE_APPLICATION_CAPABILITIES =
+    Object.freeze({
+        sharedCommercialSecurity: true,
+        persistedEvidenceVerifiers: true,
+        clearanceAdministration: true,
+        transactionActorBinding: true,
+        explicitAuthoritativeEvidenceDependencies: true,
+        explicitMutationAuthorizationDependencies: true,
+        administratorForeignKeysPrepared: true,
+        lifecycleActorBindingIntegrated: false,
+        concreteEvidenceSourceVerification: false,
+        concreteClearancePermissionRegistration: false,
+        httpInterfacesRegistered: false,
+        activationReady: false,
+    });

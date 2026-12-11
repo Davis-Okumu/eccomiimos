@@ -1,0 +1,61 @@
+.payment-read-workspace {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.payment-read-workspace section,
+.payment-read-workspace header {
+    min-width: 0;
+}
+
+.payment-read-workspace h2 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+}
+
+.payment-read-workspace table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.payment-read-workspace th,
+.payment-read-workspace td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    white-space: nowrap;
+}
+
+.payment-read-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.payment-read-pagination button {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.payment-read-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .payment-read-workspace {
+        gap: 14px;
+    }
+
+    .payment-read-pagination {
+        justify-content: center;
+    }
+}

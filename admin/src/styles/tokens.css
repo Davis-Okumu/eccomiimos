@@ -1,0 +1,41 @@
+:root {
+    --admin-primary: #172c26;
+    --admin-primary-dark: #10201b;
+    --admin-primary-light: #29463c;
+
+    --admin-accent: #b89b72;
+    --admin-accent-dark: #8d704a;
+    --admin-accent-light: #d8c4a7;
+
+    --admin-background: #f5f2ec;
+    --admin-surface: #ffffff;
+    --admin-surface-muted: #f7f7f4;
+
+    --admin-text: #202420;
+    --admin-text-secondary: #5e665f;
+    --admin-text-muted: #747c74;
+
+    --admin-border: #dcd6cb;
+    --admin-border-light: #e9e5de;
+
+    --admin-success: #28704d;
+    --admin-warning: #946a2b;
+    --admin-danger: #ad3737;
+    --admin-info: #365f86;
+
+    --admin-font: 'Inter', Arial, sans-serif;
+    --admin-heading: 'Playfair Display', Georgia, serif;
+
+    --admin-sidebar-width: 264px;
+    --admin-sidebar-collapsed: 76px;
+    --admin-header-height: 72px;
+
+    --admin-radius-sm: 5px;
+    --admin-radius: 9px;
+    --admin-radius-lg: 15px;
+
+    --admin-shadow:
+        0 3px 16px rgba(23, 44, 38, .045);
+
+    --admin-transition: 180ms ease;
+}

@@ -1,0 +1,102 @@
+.crm-editor {
+    padding: 28px;
+    background: white;
+    color: #26332b;
+}
+
+.crm-editor-header,
+.crm-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.crm-editor-header {
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e8e2;
+}
+
+.crm-editor-header span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #92764f;
+}
+
+.crm-editor-header h2 {
+    margin: 8px 0 0;
+    font-size: 24px;
+    color: #172c26;
+}
+
+.crm-editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.crm-editor label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #48584e;
+}
+
+.crm-editor .crm-wide {
+    grid-column: 1 / -1;
+}
+
+.crm-editor input,
+.crm-editor select,
+.crm-editor textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid #dce2db;
+    border-radius: 7px;
+    background: #fff;
+    color: #26332b;
+    font: inherit;
+    font-weight: 400;
+}
+
+.crm-editor textarea {
+    resize: vertical;
+}
+
+.crm-editor input:focus,
+.crm-editor textarea:focus,
+.crm-editor select:focus {
+    outline: 2px solid #b89b72;
+    outline-offset: 1px;
+}
+
+.crm-editor-footer {
+    justify-content: flex-end;
+    padding-top: 22px;
+    margin-top: 28px;
+    border-top: 1px solid #e5e8e2;
+}
+
+.crm-error {
+    padding: 13px 16px;
+    border-radius: 7px;
+    background: #fff0f0;
+    color: #a12c2c;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .crm-editor {
+        padding: 18px;
+    }
+
+    .crm-editor-grid {
+        grid-template-columns: 1fr;
+    }
+}

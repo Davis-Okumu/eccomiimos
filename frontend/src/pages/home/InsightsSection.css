@@ -1,0 +1,63 @@
+.insights-home {
+    background: white;
+}
+
+.insight-home-card {
+    border: 1px solid var(--color-border-light);
+    display: flex;
+    flex-direction: column;
+}
+
+.insight-home-card__image {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface-muted);
+}
+
+.insight-home-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 650ms ease;
+}
+
+.insight-home-card:hover img {
+    transform: scale(1.05);
+}
+
+.insight-home-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 26px;
+}
+
+.insight-home-card__content > span {
+    color: var(--color-accent-dark);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.insight-home-card h3 {
+    margin-top: 12px;
+    font-size: 1.55rem;
+    color: var(--color-primary);
+}
+
+.insight-home-card p {
+    margin-block: 14px 22px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.insight-home-card__link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
